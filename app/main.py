@@ -677,6 +677,16 @@ def create_app() -> FastAPI:
                         logger.info(
                             "Auto-ingested %d medical guideline passages into Qdrant.", indexed
                         )
+                        try:
+                            from app.rag.ingest import ingest_playbooks
+
+                            playbook_count = ingest_playbooks(q_client, rag_cfg)
+                            logger.info(
+                                "Auto-ingested %d clinical playbook passages into Qdrant.",
+                                playbook_count,
+                            )
+                        except Exception as exc:  # noqa: BLE001
+                            logger.warning("Playbook auto-ingest skipped on startup: %s", exc)
                 finally:
                     q_client.close()
             except Exception as exc:

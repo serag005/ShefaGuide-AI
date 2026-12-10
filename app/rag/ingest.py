@@ -309,9 +309,13 @@ def main() -> None:
     client = create_qdrant_client(settings)
     try:
         count = ingest_corpus(client, settings, recreate=args.recreate)
+        playbook_count = ingest_playbooks(client, settings)
     finally:
         client.close()
-    print(f"Indexed {count} passages into '{settings.collection_name}'.")
+    print(
+        f"Indexed {count} guideline passages and {playbook_count} playbook passages into "
+        f"'{settings.collection_name}'."
+    )
 
 
 if __name__ == "__main__":
